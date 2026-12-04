@@ -1,3 +1,3 @@
-module github.com/trihlord/aoc/day_3
+module github.com/trihlord/aoc/lobby
 
 go 1.26.4

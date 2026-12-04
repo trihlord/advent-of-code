@@ -1,4 +1,4 @@
-package day4
+package printing_department
 
 import (
 	"github.com/trihlord/aoc/internal/file"

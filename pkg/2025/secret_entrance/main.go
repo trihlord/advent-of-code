@@ -1,4 +1,4 @@
-package main
+package secret_entrance
 
 import "github.com/trihlord/aoc/internal/rotation"
 

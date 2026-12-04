@@ -1,3 +1,3 @@
-module github.com/trihlord/aoc/day_4
+module github.com/trihlord/aoc/printing_department
 
 go 1.27.0

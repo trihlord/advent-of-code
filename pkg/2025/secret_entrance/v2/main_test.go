@@ -1,4 +1,4 @@
-package main
+package secret_entrance
 
 import (
 	"path/filepath"

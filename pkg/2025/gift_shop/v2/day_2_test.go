@@ -1,4 +1,4 @@
-package day2
+package gift_shop
 
 import (
 	"path/filepath"

@@ -6,12 +6,12 @@ use (
 	./internal/rolls
 	./internal/rotation
 	./internal/sequence
-	./pkg/day_1
-	./pkg/day_1/v2
-	./pkg/day_2
-	./pkg/day_2/v2
-	./pkg/day_3
-	./pkg/day_3/v2
-	./pkg/day_4
-	./pkg/day_4/v2
+	./pkg/2025/day_1
+	./pkg/2025/day_1/v2
+	./pkg/2025/day_2
+	./pkg/2025/day_2/v2
+	./pkg/2025/day_3
+	./pkg/2025/day_3/v2
+	./pkg/2025/day_4
+	./pkg/2025/day_4/v2
 )

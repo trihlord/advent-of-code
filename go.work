@@ -1,17 +1,17 @@
 go 1.27.3
 
 use (
-	./day_1
-	./day_1/v2
-	./day_2
-	./day_2/v2
-	./day_3
-	./day_3/v2
-	./day_4
-	./day_4/v2
 	./internal/digits
 	./internal/file
 	./internal/rolls
 	./internal/rotation
 	./internal/sequence
+	./pkg/day_1
+	./pkg/day_1/v2
+	./pkg/day_2
+	./pkg/day_2/v2
+	./pkg/day_3
+	./pkg/day_3/v2
+	./pkg/day_4
+	./pkg/day_4/v2
 )

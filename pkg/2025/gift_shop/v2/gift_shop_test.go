@@ -1,4 +1,4 @@
-package day2
+package gift_shop
 
 import (
 	"path/filepath"
@@ -15,12 +15,12 @@ func TestSumInvalidIdRanges(t *testing.T) {
 		{
 			desc: "example",
 			in:   "example.txt",
-			out:  1227775554,
+			out:  4174379265,
 		},
 		{
 			desc: "input",
 			in:   "input.txt",
-			out:  43952536386,
+			out:  54486209192,
 		},
 	}
 	for _, tC := range testCases {

@@ -1,4 +1,4 @@
-package day2
+package gift_shop
 
 import (
 	"errors"
@@ -43,7 +43,7 @@ func SumInvalidIdRanges(fileName string) (int, error) {
 			return 0, err
 		}
 		for id := idRange.begin; id <= idRange.end; id++ {
-			if digits.IsRepeated(id) {
+			if digits.IsRepeatedOnce(id) {
 				sum += id
 			}
 		}

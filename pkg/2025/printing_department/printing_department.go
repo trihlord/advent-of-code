@@ -1,4 +1,4 @@
-package day4
+package printing_department
 
 import (
 	"github.com/trihlord/aoc/internal/file"
@@ -22,11 +22,11 @@ func newRollWarehouse(filename string) (*rolls.RollWarehouse, error) {
 }
 
 func CountRollsForkliftable(filename string) (int, error) {
+	c := 0
 	rw, err := newRollWarehouse(filename)
 	if err != nil {
 		return 0, err
 	}
-	c := 0
 	for i := range rw.Len() {
 		if rw.IsForkliftableAt(i) {
 			c++

@@ -1,4 +1,4 @@
-package day3
+package lobby
 
 import (
 	"path/filepath"
@@ -15,12 +15,12 @@ func TestSumMaximum(t *testing.T) {
 		{
 			name: "example",
 			in:   "example.txt",
-			out:  357,
+			out:  3121910778619,
 		},
 		{
 			name: "input",
 			in:   "input.txt",
-			out:  17343,
+			out:  172664333119298, // TODO: calculate
 		},
 	}
 	for _, tC := range testCases {

@@ -1,4 +1,4 @@
-package day4
+package printing_department
 
 import (
 	"path/filepath"
@@ -15,14 +15,13 @@ func TestCountRollsForkliftable(t *testing.T) {
 		{
 			name: "example",
 			in:   "example.txt",
-			out:  43,
+			out:  13,
 		},
-		// TODO: solve
-		// {
-		// 	name: "input",
-		// 	in:   "input.txt",
-		// 	out:  0,
-		// },
+		{
+			name: "input",
+			in:   "input.txt",
+			out:  1349,
+		},
 	}
 	for _, tC := range testCases {
 		t.Run(tC.name, func(t *testing.T) {

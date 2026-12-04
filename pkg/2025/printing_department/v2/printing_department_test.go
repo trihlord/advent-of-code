@@ -18,11 +18,11 @@ func TestCountRollsForkliftable(t *testing.T) {
 			out:  43,
 		},
 		// TODO: solve
-		// {
-		// 	name: "input",
-		// 	in:   "input.txt",
-		// 	out:  0,
-		// },
+		{
+			name: "input",
+			in:   "input.txt",
+			out:  8277,
+		},
 	}
 	for _, tC := range testCases {
 		t.Run(tC.name, func(t *testing.T) {

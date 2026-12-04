@@ -1,6 +1,9 @@
 package rolls
 
-const forkliftableRoll = '@'
+const (
+	forkliftableRoll = '@'
+	removedRoll      = '.'
+)
 
 var precedingRollNeighbourOffsets = [][2]int{{-1, 0}, {-1, -1}, {1, -1}, {0, -1}}
 
@@ -63,4 +66,10 @@ func (w RollWarehouse) IsForkliftableAt(i int) bool {
 		}
 	}
 	return c < 4
+}
+
+func (w *RollWarehouse) RemoveAt(ii []int) {
+	for _, i := range ii {
+		*w.rollNeighbours[i].roll = removedRoll
+	}
 }

@@ -28,9 +28,17 @@ func CountRollsForkliftable(filename string) (int, error) {
 		return 0, err
 	}
 	c := 0
-	for i := range w.Len() {
-		if w.IsForkliftableAt(i) {
-			c++
+	for {
+		var ii []int
+		for i := range w.Len() {
+			if w.IsForkliftableAt(i) {
+				ii = append(ii, i)
+			}
+		}
+		c += len(ii)
+		w.RemoveAt(ii)
+		if len(ii) == 0 {
+			break
 		}
 	}
 	return c, nil

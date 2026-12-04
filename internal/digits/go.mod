@@ -1,3 +1,3 @@
-module github.com/trihlord/myaoc2025/internal/digits
+module github.com/trihlord/aoc/internal/digits
 
 go 1.26.4

@@ -1,3 +1,3 @@
-module github.com/trihlord/myaoc2025/internal/sequence
+module github.com/trihlord/aoc/internal/sequence
 
 go 1.27.0

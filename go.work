@@ -1,17 +1,17 @@
 go 1.27.3
 
 use (
-	./day_1
-	./day_1/v2
-	./day_2
-	./day_2/v2
-	./day_3
-	./day_3/v2
-	./day_4
-	./day_4/v2
 	./internal/digits
 	./internal/file
 	./internal/rolls
 	./internal/rotation
 	./internal/sequence
+	./pkg/2025/gift_shop
+	./pkg/2025/gift_shop/v2
+	./pkg/2025/lobby
+	./pkg/2025/lobby/v2
+	./pkg/2025/printing_department
+	./pkg/2025/printing_department/v2
+	./pkg/2025/secret_entrance
+	./pkg/2025/secret_entrance/v2
 )

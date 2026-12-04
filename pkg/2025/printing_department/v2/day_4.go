@@ -3,7 +3,7 @@ package day4
 import (
 	"errors"
 
-	"github.com/trihlord/myaoc2025/internal/file"
+	"github.com/trihlord/aoc/internal/file"
 )
 
 const (

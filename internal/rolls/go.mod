@@ -1,3 +1,3 @@
-module github.com/trihlord/myaoc2025/internal/rolls
+module github.com/trihlord/aoc/internal/rolls
 
 go 1.27.3

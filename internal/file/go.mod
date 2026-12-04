@@ -1,3 +1,3 @@
-module github.com/trihlord/myaoc2025/internal/file
+module github.com/trihlord/aoc/internal/file
 
 go 1.25.5

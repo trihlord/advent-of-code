@@ -1,3 +1,3 @@
-module github.com/trihlord/myaoc2025/day_2
+module github.com/trihlord/aoc/day_2
 
 go 1.26.4

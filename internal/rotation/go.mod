@@ -1,3 +1,3 @@
-module github.com/trihlord/myaoc2025/internal/rotation
+module github.com/trihlord/aoc/internal/rotation
 
 go 1.25.5

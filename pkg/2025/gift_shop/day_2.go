@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/trihlord/myaoc2025/internal/digits"
-	"github.com/trihlord/myaoc2025/internal/file"
+	"github.com/trihlord/aoc/internal/digits"
+	"github.com/trihlord/aoc/internal/file"
 )
 
 var errMultipleHyphens = errors.New("multiple hyphens")

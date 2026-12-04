@@ -1,8 +1,8 @@
 package day4
 
 import (
-	"github.com/trihlord/myaoc2025/internal/file"
-	"github.com/trihlord/myaoc2025/internal/rolls"
+	"github.com/trihlord/aoc/internal/file"
+	"github.com/trihlord/aoc/internal/rolls"
 )
 
 func newRollWarehouse(filename string) (*rolls.RollWarehouse, error) {

@@ -3,8 +3,8 @@ package day3
 import (
 	"strconv"
 
-	"github.com/trihlord/myaoc2025/internal/file"
-	"github.com/trihlord/myaoc2025/internal/sequence"
+	"github.com/trihlord/aoc/internal/file"
+	"github.com/trihlord/aoc/internal/sequence"
 )
 
 func SumMaximum(fileName string) (int, error) {

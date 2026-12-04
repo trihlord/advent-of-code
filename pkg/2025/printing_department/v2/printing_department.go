@@ -15,7 +15,8 @@ func newRollWarehouse(filename string) (*rolls.RollWarehouse, error) {
 			rw = rolls.NewRollWarehouse(len(line))
 		}
 		for _, b := range []byte(line) {
-			rw.Append(rolls.Roll(b))
+			r := rolls.Roll(b)
+			rw.Append(&r)
 		}
 	}
 	return rw, nil

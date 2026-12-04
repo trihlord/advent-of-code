@@ -11,13 +11,13 @@ func (r Roll) IsForkliftable() bool {
 }
 
 type rollNeighbour struct {
-	roll  Roll
-	rolls []Roll
+	roll  *Roll
+	rolls []*Roll
 }
 
 type RollWarehouse struct {
 	width          int
-	rollNeighbours []rollNeighbour
+	rollNeighbours []*rollNeighbour
 }
 
 func NewRollWarehouse(width int) *RollWarehouse {
@@ -34,15 +34,15 @@ func (w *RollWarehouse) precedingRollNeighboursAt(i int) []*rollNeighbour {
 	for _, o := range precedingRollNeighbourOffsets {
 		if ox, oy := x+o[0], y+o[1]; ox >= 0 && ox < w.width && oy >= 0 {
 			if j := ox + oy*w.width; j >= 0 && j < i {
-				nn = append(nn, &w.rollNeighbours[j])
+				nn = append(nn, w.rollNeighbours[j])
 			}
 		}
 	}
 	return nn
 }
 
-func (w *RollWarehouse) Append(roll Roll) {
-	n := rollNeighbour{roll: roll}
+func (w *RollWarehouse) Append(roll *Roll) {
+	n := &rollNeighbour{roll: roll}
 	w.rollNeighbours = append(w.rollNeighbours, n)
 	l := len(w.rollNeighbours) - 1
 	for _, pn := range w.precedingRollNeighboursAt(l) {

@@ -1,6 +1,9 @@
 package cafeteria
 
-import "testing"
+import (
+	"path/filepath"
+	"testing"
+)
 
 func TestAppend(t *testing.T) {
 	rr := &idRanges{fresh: map[int]int{3: 5}}
@@ -43,6 +46,31 @@ func TestContains(t *testing.T) {
 		t.Run(tC.name, func(t *testing.T) {
 			if got, want := rr.contains(tC.in), tC.out; got != want {
 				t.Fatalf("got %t, want %t", got, want)
+			}
+		})
+	}
+}
+
+func TestSolve(t *testing.T) {
+	testCases := []struct {
+		name string
+		in   string
+		out  int
+	}{
+		{
+			name: "example",
+			in:   "example.txt",
+			out:  3,
+		},
+	}
+	for _, tC := range testCases {
+		t.Run(tC.name, func(t *testing.T) {
+			count, err := solve(filepath.Join("testdata", tC.in))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got, want := count, tC.out; got != want {
+				t.Fatalf("got %d, want %d", got, want)
 			}
 		})
 	}

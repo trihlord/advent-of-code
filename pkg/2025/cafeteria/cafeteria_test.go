@@ -1,0 +1,22 @@
+package cafeteria
+
+import "testing"
+
+func TestAppend(t *testing.T) {
+	rr := &idRanges{fresh: map[int]int{3: 5}}
+	rr.append(10, 14)
+	if got, want := len(rr.fresh), 2; got != want {
+		t.Fatalf("len got %d, want %d", got, want)
+	}
+}
+
+func TestDelete(t *testing.T) {
+	rr := &idRanges{fresh: map[int]int{16: 20, 12: 18}}
+	rr.delete()
+	if got, want := len(rr.fresh), 1; got != want {
+		t.Fatalf("len got %d, want %d", got, want)
+	}
+	if got, want := rr.fresh[12], 20; got != want {
+		t.Fatalf("val got %d, want %d", got, want)
+	}
+}

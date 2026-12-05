@@ -62,6 +62,12 @@ func TestSolve(t *testing.T) {
 			in:   "example.txt",
 			out:  3,
 		},
+		// TODO: solve input
+		{
+			name: "input",
+			in:   "input.txt",
+			out:  0,
+		},
 	}
 	for _, tC := range testCases {
 		t.Run(tC.name, func(t *testing.T) {

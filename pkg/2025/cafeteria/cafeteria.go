@@ -33,6 +33,15 @@ func (rr *idRanges) delete() {
 	}
 }
 
-func solve(path string) (int, error) {
+func (rr *idRanges) contains(i int) bool {
+	for low, high := range rr.fresh {
+		if i >= low && i <= high {
+			return true
+		}
+	}
+	return false
+}
+
+func solve(filePath string) (int, error) {
 	return 0, nil
 }

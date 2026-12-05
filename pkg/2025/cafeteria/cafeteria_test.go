@@ -20,3 +20,30 @@ func TestDelete(t *testing.T) {
 		t.Fatalf("val got %d, want %d", got, want)
 	}
 }
+
+func TestContains(t *testing.T) {
+	testCases := []struct {
+		name string
+		in   int
+		out  bool
+	}{
+		{
+			name: "not conatins",
+			in:   1,
+			out:  false,
+		},
+		{
+			name: "contains",
+			in:   5,
+			out:  true,
+		},
+	}
+	rr := &idRanges{fresh: map[int]int{3: 5}}
+	for _, tC := range testCases {
+		t.Run(tC.name, func(t *testing.T) {
+			if got, want := rr.contains(tC.in), tC.out; got != want {
+				t.Fatalf("got %t, want %t", got, want)
+			}
+		})
+	}
+}

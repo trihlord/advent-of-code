@@ -62,7 +62,6 @@ func TestSolve(t *testing.T) {
 			in:   "example.txt",
 			out:  3,
 		},
-		// TODO: solve input
 		{
 			name: "input",
 			in:   "input.txt",

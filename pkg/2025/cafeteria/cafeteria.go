@@ -22,12 +22,15 @@ func (rr *idRanges) append(low int, high int) {
 
 func (rr *idRanges) delete() {
 	kk := slices.Sorted(maps.Keys(rr.fresh))
+	var prev int
 	for i := range kk {
 		if i == 0 {
+			prev = i
 			continue
 		}
-		prev, curr := kk[i-1], kk[i]
+		curr := kk[i]
 		if curr > rr.fresh[prev] {
+			prev = curr
 			continue
 		}
 		if rr.fresh[curr] > rr.fresh[prev] {

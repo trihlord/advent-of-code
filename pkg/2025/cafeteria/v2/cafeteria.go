@@ -22,12 +22,15 @@ func (rr *idRanges) append(low int, high int) {
 
 func (rr *idRanges) delete() {
 	kk := slices.Sorted(maps.Keys(rr.fresh))
+	var prev int
 	for i := range kk {
 		if i == 0 {
+			prev = i
 			continue
 		}
-		prev, curr := kk[i-1], kk[i]
+		curr := kk[i]
 		if curr > rr.fresh[prev] {
+			prev = curr
 			continue
 		}
 		if rr.fresh[curr] > rr.fresh[prev] {
@@ -37,55 +40,35 @@ func (rr *idRanges) delete() {
 	}
 }
 
-func (rr *idRanges) contains(i int) bool {
-	for low, high := range rr.fresh {
-		if i >= low && i <= high {
-			return true
-		}
-	}
-	return false
-}
-
-func (rr *idRanges) countContains(ii []int) int {
+func (rr *idRanges) countContains() int {
 	count := 0
-	for _, i := range ii {
-		if rr.contains(i) {
-			count++
-		}
+	for low, high := range rr.fresh {
+		count += high - low + 1
 	}
 	return count
 }
 
 func solve(filePath string) (int, error) {
 	rr := &idRanges{fresh: make(map[int]int)}
-	ii := []int{}
-	done := false
 	for line, err := range file.ReadLines(filePath) {
 		if err != nil {
 			return 0, err
 		}
 		if line == "" {
-			done = true
-			rr.delete()
-		} else if done {
-			i, err := strconv.Atoi(line)
-			if err != nil {
-				return 0, err
-			}
-			ii = append(ii, i)
-		} else {
-			parts := strings.Split(line, "-")
-			left, right := parts[0], parts[1]
-			low, err := strconv.Atoi(left)
-			if err != nil {
-				return 0, err
-			}
-			high, err := strconv.Atoi(right)
-			if err != nil {
-				return 0, err
-			}
-			rr.append(low, high)
+			break
 		}
+		parts := strings.Split(line, "-")
+		left, right := parts[0], parts[1]
+		low, err := strconv.Atoi(left)
+		if err != nil {
+			return 0, err
+		}
+		high, err := strconv.Atoi(right)
+		if err != nil {
+			return 0, err
+		}
+		rr.append(low, high)
 	}
-	return rr.countContains(ii), nil
+	rr.delete()
+	return rr.countContains(), nil
 }

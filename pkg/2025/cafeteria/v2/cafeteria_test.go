@@ -24,33 +24,6 @@ func TestDelete(t *testing.T) {
 	}
 }
 
-func TestContains(t *testing.T) {
-	testCases := []struct {
-		name string
-		in   int
-		out  bool
-	}{
-		{
-			name: "not conatins",
-			in:   1,
-			out:  false,
-		},
-		{
-			name: "contains",
-			in:   5,
-			out:  true,
-		},
-	}
-	rr := &idRanges{fresh: map[int]int{3: 5}}
-	for _, tC := range testCases {
-		t.Run(tC.name, func(t *testing.T) {
-			if got, want := rr.contains(tC.in), tC.out; got != want {
-				t.Fatalf("got %t, want %t", got, want)
-			}
-		})
-	}
-}
-
 func TestSolve(t *testing.T) {
 	testCases := []struct {
 		name string
@@ -60,13 +33,12 @@ func TestSolve(t *testing.T) {
 		{
 			name: "example",
 			in:   "example.txt",
-			out:  3,
+			out:  14,
 		},
-		// TODO: solve input
 		{
 			name: "input",
 			in:   "input.txt",
-			out:  577,
+			out:  0,
 		},
 	}
 	for _, tC := range testCases {

@@ -66,7 +66,7 @@ func TestSolve(t *testing.T) {
 		{
 			name: "input",
 			in:   "input.txt",
-			out:  0,
+			out:  577,
 		},
 	}
 	for _, tC := range testCases {

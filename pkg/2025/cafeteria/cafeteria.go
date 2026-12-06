@@ -27,7 +27,7 @@ func (rr *idRanges) delete() {
 			continue
 		}
 		prev, curr := kk[i-1], kk[i]
-		if curr > prev+rr.fresh[prev] {
+		if curr > rr.fresh[prev] {
 			continue
 		}
 		if rr.fresh[curr] > rr.fresh[prev] {
@@ -62,7 +62,7 @@ func solve(filePath string) (int, error) {
 	done := false
 	for line, err := range file.ReadLines(filePath) {
 		if err != nil {
-			return 0, nil
+			return 0, err
 		}
 		if line == "" {
 			done = true

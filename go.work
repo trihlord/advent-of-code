@@ -7,6 +7,7 @@ use (
 	./internal/rotation
 	./internal/sequence
 	./pkg/2025/cafeteria
+	./pkg/2025/cafeteria/v2
 	./pkg/2025/gift_shop
 	./pkg/2025/gift_shop/v2
 	./pkg/2025/lobby
